@@ -1,9 +1,20 @@
 # Se importa la libreria tkinder con todas sus funciones 
 from tkinter import *
+from tkinter import messagebox
 
 # ----------------------
 # Funciones de la app
 # ----------------------
+
+def sumar():
+    pass
+
+def borrar():
+    pass
+
+def salir():
+    messagebox.showinfo("Suma 1.0", "La app se cerrara...")
+    ventana_principal.destroy
 
 
 # ---------------------------
@@ -90,16 +101,40 @@ frame_2.config(bg="ivory2", width=780, height=120)
 frame_2.place(x=10,y=260)
 
 # Boton para sumar
-bt_sumar = Button(frame_2, text="Sumar", width=10)
+img_bt_sumar = PhotoImage(file="img/boton_sumar.png")
+bt_sumar = Button(frame_2, image = img_bt_sumar, width=105, height=105)
+#bt_sumar = Button(frame_2, text="Sumar", width=10)
+bt_sumar.place(x=116, y=7)
+
+# Boton para borrar entradas y resultados
+img_bt_borrar = PhotoImage(file="img/boton_borrar.png")
+bt_borrar = Button(frame_2, image = img_bt_borrar, width=105, height=105)
+#bt_sumar = Button(frame_2, text="Sumar", width=10)
+bt_borrar.place(x=337, y=7)
+
+# Boton para  cerrar la aplicacion
+img_bt_salir = PhotoImage(file="img/boton_salir.png")
+bt_salir = Button(frame_2, image = img_bt_salir, width=105, height=105, command=salir)
+#bt_sumar = Button(frame_2, text="Sumar", width=10)
+bt_salir.place(x=558, y=7)
+
+
 
 
 # ----------------------------
 # Frame 3 - Resultados
 # ----------------------------
 
+
 frame_3 = Frame(ventana_principal)
 frame_3.config(bg="ivory2", width=780, height=100)
 frame_3.place(x=10,y=390)
+
+# Area de texto
+t_resultados = Text(frame_3, width=50, height=3)
+t_resultados.config(bg="green", fg="white", font=("Courier", 20))
+t_resultados.pack()
+
 
 
 # Metodo principal que despliega la ventana en pantalla
